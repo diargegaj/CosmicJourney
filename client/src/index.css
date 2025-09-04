@@ -1,0 +1,146 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #0B1426;
+  --secondary: #1E3A8A;
+  --accent: #F59E0B;
+  --planet-highlight: #8B5CF6;
+  --ui-elements: #374151;
+  --text: #F9FAFB;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply antialiased;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    background: linear-gradient(180deg, var(--primary) 0%, var(--secondary) 100%);
+    color: var(--text);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Mono', monospace;
+  }
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  position: fixed;
+}
+
+canvas {
+  width: 100% !important;
+  height: 100% !important;
+  touch-action: none;
+}
+
+/* Custom scrollbar for info panels */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ui-elements);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D97706;
+}
+
+/* Glow effects */
+.glow {
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
+}
+
+.planet-glow {
+  box-shadow: 0 0 15px rgba(139, 92, 246, 0.5);
+}
+
+/* Smooth transitions */
+* {
+  transition: all 0.2s ease-in-out;
+}
+
+/* Loading animation */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Space-themed button styles */
+.space-button {
+  background: linear-gradient(45deg, var(--ui-elements), var(--secondary));
+  border: 1px solid var(--planet-highlight);
+  color: var(--text);
+  transition: all 0.3s ease;
+}
+
+.space-button:hover {
+  background: linear-gradient(45deg, var(--secondary), var(--planet-highlight));
+  box-shadow: 0 0 15px rgba(139, 92, 246, 0.3);
+  transform: translateY(-2px);
+}
+
+/* Panel animations */
+.slide-in {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .absolute.top-4.right-4 {
+    @apply top-2 right-2 w-72;
+  }
+  
+  .absolute.bottom-4.left-4 {
+    @apply bottom-2 left-2;
+  }
+}
+
+@media (max-width: 480px) {
+  .absolute.top-4.right-4 {
+    @apply w-64 text-sm;
+  }
+  
+  .grid.grid-cols-2 {
+    @apply grid-cols-1;
+  }
+}
