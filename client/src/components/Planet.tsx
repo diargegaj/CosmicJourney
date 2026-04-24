@@ -53,7 +53,7 @@ export default function Planet({ planetData, orbitSpeed }: PlanetProps) {
       <Sphere
         ref={meshRef}
         args={[planetData.size, 32, 32]}
-        position={[planetData.distance, 0, 0]}
+        position={[0, 0, 0]}
         onClick={handleClick}
         onPointerOver={() => setHovered(true)}
         onPointerOut={() => setHovered(false)}
@@ -70,7 +70,7 @@ export default function Planet({ planetData, orbitSpeed }: PlanetProps) {
       {isSelected && (
         <Sphere
           args={[planetData.size * 1.2, 32, 32]}
-          position={[planetData.distance, 0, 0]}
+          position={[0, 0, 0]}
         >
           <meshBasicMaterial 
             color="#8B5CF6"
@@ -82,7 +82,7 @@ export default function Planet({ planetData, orbitSpeed }: PlanetProps) {
       )}
 
       {/* Planet label */}
-      <mesh position={[planetData.distance, planetData.size + 2, 0]}>
+      <mesh position={[0, planetData.size + 2, 0]}>
         <planeGeometry args={[8, 2]} />
         <meshBasicMaterial 
           color="#374151"
